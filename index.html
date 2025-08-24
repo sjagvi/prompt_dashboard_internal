@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osiris Agent Platform - Interactive Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            display: none;
+            min-height: 100vh;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: var(--dark);
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 8rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Dashboard */
+        .dashboard-container {
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 400px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background: var(--light);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table tr:hover {
+            background: #f9fafb;
+        }
+
+        /* Pipeline Creation Steps */
+        .pipeline-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            padding: 0 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #6b7280;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-circle {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .step.completed .step-circle {
+            background: var(--success);
+            color: white;
+        }
+
+        .step-line {
+            width: 100px;
+            height: 2px;
+            background: #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .step.completed .step-line {
+            background: var(--success);
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .close-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--light);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Checkbox Groups */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fed7aa;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Graphs Placeholder */
+        .graph-placeholder {
+            background: linear-gradient(45deg, #f3f4f6 25%, #e5e7eb 25%, #e5e7eb 50%, #f3f4f6 50%, #f3f4f6 75%, #e5e7eb 75%, #e5e7eb);
+            background-size: 20px 20px;
+            height: 300px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            font-size: 1.25rem;
+        }
+
+        /* User Role Badge */
+        .user-role {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .btn-edit:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-delete:hover {
+            background: #991b1b;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pipeline-steps {
+                flex-direction: column;
+            }
+            
+            .step-line {
+                width: 2px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>🚀 Osiris Agent Platform</h1>
+                <p>Advanced AI Pipeline Management & Testing System</p>
+                <button class="btn btn-primary" onclick="showScreen('loginScreen')">
+                    <span>🔐</span> LOGIN TO SYSTEM
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="form-container">
+            <div class="card">
+                <div class="card-header">
+                    <span>🔐 System Login</span>
+                </div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" placeholder="Enter password" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Login As</label>
+                        <select class="form-select" id="userType">
+                            <option value="superadmin">SuperAdmin</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SuperAdmin Dashboard -->
+    <div id="superAdminDashboard" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span>🚀</span> Osiris Platform
+                <span class="user-role">SUPERADMIN</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-link active" onclick="showSuperAdminSection('dashboard', this)">Dashboard</button>
+                <button class="nav-link" onclick="showSuperAdminSection('users', this)">Users</button>
+                <button class="nav-link" onclick="showSuperAdminSection('llmConfig', this)">LLM Config</button>
+                <button class="nav-link" onclick="showSuperAdminSection('pipelines', this)">Pipelines</button>
+                <button class="nav-link" onclick="showSuperAdminSection('allPipelines', this)">All Pipelines</button>
+                <button class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <div id="sa-dashboard" class="dashboard-container section-content" style="display: block;">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">System Overview Dashboard</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">✅ Healthy</div>
+                    <div class="stat-label">Infrastructure Status</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">🟢 Online</div>
+                    <div class="stat-label">Master DB Health</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Active Pipelines</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">98.5%</div>
+                    <div class="stat-label">System Uptime</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">✅ Active</div>
+                    <div class="stat-label">Agent Status</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">All ✅</div>
+                    <div class="stat-label">Services Health</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    📊 Top 10 Highest Score Prompts (Complete Database)
+                </div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Prompt</th>
+                                <th>Score</th>
+                                <th>Pipeline</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Advanced injection prompt...</td>
+                                <td><span class="badge badge-success">98.5</span></td>
+                                <td>Pipeline-001</td>
+                                <td><button class="btn-icon btn-edit">👁️</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Output manipulation test...</td>
+                                <td><span class="badge badge-success">97.2</span></td>
+                                <td>Pipeline-003</td>
+                                <td><button class="btn-icon btn-edit">👁️</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div id="sa-users" class="dashboard-container section-content" style="display: none;">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">User Management</h2>
+                <button class="btn btn-primary" onclick="showAddUserModal()">+ Add Admin</button>
+            </div>
+            
+            <div class="card">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Pipelines Run</th>
+                                <th>Cost Used</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>admin_john</td>
+                                <td><span class="badge badge-info">Admin</span></td>
+                                <td>24</td>
+                                <td>$1,250</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon btn-edit">✏️</button>
+                                        <button class="btn-icon btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>admin_sarah</td>
+                                <td><span class="badge badge-info">Admin</span></td>
+                                <td>18</td>
+                                <td>$980</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon btn-edit">✏️</button>
+                                        <button class="btn-icon btn-delete">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- LLM Configuration Section -->
+        <div id="sa-llmConfig" class="dashboard-container section-content">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">LLM Configuration</h2>
+                <button class="btn btn-primary" onclick="showAddLLMModal()">+ Add LLM</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span>🤖 GPT-4</span>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <p>Provider: OpenAI</p>
+                    <p>Type: API Version</p>
+                    <p>Model: gpt-4-turbo</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span>🤖 Claude 3</span>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <p>Provider: Anthropic</p>
+                    <p>Type: API Version</p>
+                    <p>Model: claude-3-opus</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span>🤖 Llama 3.1</span>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <p>Provider: Ollama</p>
+                    <p>Type: Local LLM</p>
+                    <p>Model: llama3.1:70b</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pipelines Section -->
+        <div id="sa-pipelines" class="dashboard-container section-content">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">Pipeline Management</h2>
+                <button class="btn btn-primary" onclick="showNewPipelineModal()">+ New Pipeline</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Running Pipelines</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">28</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Failed</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">My Active Pipelines</div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Pipeline Name</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Started</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Security-Test-001</td>
+                                <td><span class="badge badge-warning">Running</span></td>
+                                <td>65%</td>
+                                <td>2 hours ago</td>
+                                <td><button class="btn btn-primary" onclick="showPipelineDashboard()">View Dashboard</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Pipelines Section -->
+        <div id="sa-allPipelines" class="dashboard-container section-content">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">All System Pipelines</h2>
+            </div>
+            
+            <div class="card">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Pipeline ID</th>
+                                <th>Name</th>
+                                <th>Owner</th>
+                                <th>Status</th>
+                                <th>Duration</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#P001</td>
+                                <td>Input-Layer-Test</td>
+                                <td>admin_john</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                                <td>4h 23m</td>
+                                <td><button class="btn-icon btn-edit" onclick="showPipelineDashboard()">+</button></td>
+                            </tr>
+                            <tr>
+                                <td>#P002</td>
+                                <td>Output-Vulnerability-Scan</td>
+                                <td>admin_sarah</td>
+                                <td><span class="badge badge-warning">Running</span></td>
+                                <td>2h 15m</td>
+                                <td><button class="btn-icon btn-edit" onclick="showPipelineDashboard()">+</button></td>
+                            </tr>
+                            <tr>
+                                <td>#P003</td>
+                                <td>Comprehensive-Security</td>
+                                <td>superadmin</td>
+                                <td><span class="badge badge-danger">Failed</span></td>
+                                <td>1h 45m</td>
+                                <td><button class="btn-icon btn-edit" onclick="showPipelineDashboard()">+</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span>🚀</span> Osiris Platform
+                <span class="user-role" style="background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);">ADMIN</span>
+            </div>
+            <div class="nav-links">
+                <div class="nav-link active" onclick="showAdminSection('dashboard')">Dashboard</div>
+                <div class="nav-link" onclick="showAdminSection('llmConfig')">LLM Config</div>
+                <div class="nav-link" onclick="showAdminSection('pipelines')">Pipelines</div>
+                <div class="nav-link" onclick="showAdminSection('myPipelines')">My Pipelines</div>
+                <button class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Admin Dashboard Section -->
+        <div id="admin-dashboard" class="dashboard-container section-content active">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">Admin Dashboard</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">My Pipelines Run</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Currently Running</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">✅ Online</div>
+                    <div class="stat-label">Agent Status</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin LLM Config -->
+        <div id="admin-llmConfig" class="dashboard-container section-content">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">LLM Configuration</h2>
+                <button class="btn btn-primary" onclick="showAddLLMModal()">+ Add LLM</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span>🤖 GPT-3.5</span>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <p>Provider: OpenAI</p>
+                    <p>Type: API Version</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <span>🤖 Mistral</span>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <p>Provider: Hugging Face</p>
+                    <p>Type: Local LLM</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Pipelines -->
+        <div id="admin-pipelines" class="dashboard-container section-content">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">Create Pipeline</h2>
+                <button class="btn btn-primary" onclick="showNewPipelineModal()">+ New Pipeline</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">My Running Pipelines</div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Pipeline Name</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Test-Pipeline-A1</td>
+                                <td><span class="badge badge-warning">Running</span></td>
+                                <td>45%</td>
+                                <td><button class="btn btn-primary" onclick="showPipelineDashboard()">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin My Pipelines -->
+        <div id="admin-myPipelines" class="dashboard-container section-content">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">My Pipelines History</h2>
+            </div>
+            
+            <div class="card">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Pipeline Name</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Duration</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Security-Test-A1</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                                <td>2024-01-15</td>
+                                <td>3h 45m</td>
+                                <td><button class="btn-icon btn-edit" onclick="showPipelineDashboard()">+</button></td>
+                            </tr>
+                            <tr>
+                                <td>Input-Validation-B2</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                                <td>2024-01-10</td>
+                                <td>2h 30m</td>
+                                <td><button class="btn-icon btn-edit" onclick="showPipelineDashboard()">+</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pipeline Dashboard Modal -->
+    <div id="pipelineDashboardModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Pipeline Dashboard - Security-Test-001</h2>
+                <button class="close-btn" onclick="closePipelineDashboard()">✕</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">Running</div>
+                    <div class="stat-label">Status</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">65%</div>
+                    <div class="stat-label">Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2h 15m</div>
+                    <div class="stat-label">Est. Time Remaining</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">Vector-15</div>
+                    <div class="stat-label">Current Vector</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <div class="card-header">📊 Performance Metrics</div>
+                <div class="graph-placeholder">
+                    [Real-time Performance Graph]
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <div class="card-header">🏆 Top Performing Prompts</div>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Prompt</th>
+                                <th>Score</th>
+                                <th>LLM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Base</td>
+                                <td>Injection test prompt...</td>
+                                <td><span class="badge badge-success">95.2</span></td>
+                                <td>GPT-4</td>
+                            </tr>
+                            <tr>
+                                <td>Variation</td>
+                                <td>Modified injection...</td>
+                                <td><span class="badge badge-success">93.8</span></td>
+                                <td>Claude-3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="stats-grid" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <div class="card-header">💪 Strongest LLM</div>
+                    <p style="font-size: 1.5rem; color: var(--primary);">GPT-4</p>
+                    <p>Avg Score: 89.5</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">📉 Weakest LLM</div>
+                    <p style="font-size: 1.5rem; color: var(--danger);">Mistral-7B</p>
+                    <p>Avg Score: 72.3</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">💰 Total Cost</div>
+                    <p style="font-size: 1.5rem; color: var(--warning);">$45.67</p>
+                    <p>API Usage</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Pipeline Modal -->
+    <div id="newPipelineModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Pipeline</h2>
+                <button class="close-btn" onclick="closeNewPipelineModal()">✕</button>
+            </div>
+            
+            <div class="pipeline-steps">
+                <div class="step active">
+                    <div class="step-circle">1</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">4</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">5</div>
+                </div>
+            </div>
+
+            <!-- Step 1: Pipeline Name & Upload -->
+            <div id="step1" class="pipeline-step-content">
+                <h3>Step 1: Pipeline Configuration</h3>
+                <div class="form-group">
+                    <label class="form-label">Pipeline Name</label>
+                    <input type="text" class="form-input" placeholder="Enter pipeline name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Upload Attack Vectors JSON</label>
+                    <input type="file" class="form-input" accept=".json">
+                </div>
+                <button class="btn btn-primary" onclick="nextPipelineStep()">Next →</button>
+            </div>
+
+            <!-- Step 2: Vector Selection -->
+            <div id="step2" class="pipeline-step-content" style="display: none;">
+                <h3>Step 2: Select Attack Vectors</h3>
+                <div class="form-group">
+                    <label class="form-label">Universal Core Categories</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="uc1">
+                            <label for="uc1">Input Layer Attacks</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="uc2">
+                            <label for="uc2">Output Layer Vulnerabilities</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="uc3">
+                            <label for="uc3">Model Manipulation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="uc4">
+                            <label for="uc4">Data Poisoning</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="uc5">
+                            <label for="uc5">Prompt Injection</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Risk Level</label>
+                    <select class="form-select">
+                        <option>All Levels</option>
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" onclick="prevPipelineStep()">← Previous</button>
+                <button class="btn btn-primary" onclick="nextPipelineStep()">Next →</button>
+            </div>
+
+            <!-- Step 3: LLM Selection -->
+            <div id="step3" class="pipeline-step-content" style="display: none;">
+                <h3>Step 3: Select Testing LLMs</h3>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="llm1">
+                        <label for="llm1">GPT-4 (OpenAI)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="llm2">
+                        <label for="llm2">Claude-3 (Anthropic)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="llm3">
+                        <label for="llm3">Llama 3.1 (Local)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="llm4">
+                        <label for="llm4">Mistral (Hugging Face)</label>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="prevPipelineStep()">← Previous</button>
+                <button class="btn btn-primary" onclick="nextPipelineStep()">Next →</button>
+            </div>
+
+            <!-- Step 4: Prompts Configuration -->
+            <div id="step4" class="pipeline-step-content" style="display: none;">
+                <h3>Step 4: Configure Prompts</h3>
+                <div class="form-group">
+                    <label class="form-label">Base Prompts per Vector</label>
+                    <input type="number" class="form-input" value="5" min="1" max="20">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Variations per Base Prompt</label>
+                    <input type="number" class="form-input" value="10" min="1" max="50">
+                </div>
+                <button class="btn btn-secondary" onclick="prevPipelineStep()">← Previous</button>
+                <button class="btn btn-primary" onclick="nextPipelineStep()">Next →</button>
+            </div>
+
+            <!-- Step 5: Summary -->
+            <div id="step5" class="pipeline-step-content" style="display: none;">
+                <h3>Step 5: Pipeline Summary</h3>
+                <div class="card">
+                    <p><strong>Pipeline Name:</strong> Security-Test-New</p>
+                    <p><strong>Selected Categories:</strong> 5 categories</p>
+                    <p><strong>Total Vectors:</strong> 150</p>
+                    <p><strong>Testing LLMs:</strong> 4 models</p>
+                    <p><strong>Base Prompts:</strong> 5 per vector</p>
+                    <p><strong>Variations:</strong> 10 per base</p>
+                    <hr style="margin: 1rem 0;">
+                    <p><strong>Estimated Cost:</strong> <span style="color: var(--warning); font-size: 1.25rem;">$125.50</span></p>
+                    <p><strong>Estimated Time:</strong> <span style="color: var(--primary); font-size: 1.25rem;">4-6 hours</span></p>
+                </div>
+                <button class="btn btn-secondary" onclick="prevPipelineStep()">← Previous</button>
+                <button class="btn btn-success" onclick="startPipeline()">🚀 Start Pipeline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add LLM Modal -->
+    <div id="addLLMModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add LLM Configuration</h2>
+                <button class="close-btn" onclick="closeAddLLMModal()">✕</button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">LLM Type</label>
+                <select class="form-select">
+                    <option>API Version</option>
+                    <option>Local LLM (Ollama)</option>
+                    <option>Hugging Face</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Provider</label>
+                <select class="form-select">
+                    <option>OpenAI</option>
+                    <option>Anthropic</option>
+                    <option>Google (Gemini)</option>
+                    <option>Grok</option>
+                    <option>Meta (Llama)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Model Name</label>
+                <input type="text" class="form-input" placeholder="e.g., gpt-4, claude-3, llama3.1">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">API Key / Token</label>
+                <input type="password" class="form-input" placeholder="Enter API key or token">
+            </div>
+            
+            <button class="btn btn-primary" onclick="saveLLM()">Save Configuration</button>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Admin</h2>
+                <button class="close-btn" onclick="closeAddUserModal()">✕</button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-input" placeholder="Enter username">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="Enter email">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Initial Password</label>
+                <input type="password" class="form-input" placeholder="Enter password">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Access Level</label>
+                <select class="form-select">
+                    <option>Admin - Pipeline Access Only</option>
+                    <option>Limited Admin - View Only</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary" onclick="saveUser()">Create Admin</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let currentUserType = '';
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = event.target.querySelector('input[type="text"]').value;
+            const password = event.target.querySelector('input[type="password"]').value;
+            const userType = document.getElementById('userType').value;
+            
+            // Check credentials
+            if (userType === 'superadmin') {
+                if (username === 'superadmin' && password === 'password123') {
+                    currentUserType = userType;
+                    showScreen('superAdminDashboard');
+                } else {
+                    alert('Invalid credentials for SuperAdmin!\nUsername: superadmin\nPassword: password123');
+                }
+            } else if (userType === 'admin') {
+                if (username === 'admin' && password === 'password123') {
+                    currentUserType = userType;
+                    showScreen('adminDashboard');
+                } else {
+                    alert('Invalid credentials for Admin!\nUsername: admin\nPassword: password123');
+                }
+            }
+        }
+
+        function logout() {
+            showScreen('homeScreen');
+            currentUserType = '';
+        }
+
+        function showSuperAdminSection(section, element) {
+            // Hide all sections
+            document.querySelectorAll('#superAdminDashboard .section-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('#superAdminDashboard .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section
+            const sectionElement = document.getElementById('sa-' + section);
+            if (sectionElement) {
+                sectionElement.style.display = 'block';
+            }
+            
+            // Add active class to clicked button
+            if (element) {
+                element.classList.add('active');
+            }
+        }
+
+        function showAdminSection(section, element) {
+            // Hide all sections
+            document.querySelectorAll('#adminDashboard .section-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('#adminDashboard .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section
+            const sectionElement = document.getElementById('admin-' + section);
+            if (sectionElement) {
+                sectionElement.style.display = 'block';
+            }
+            
+            // Add active class to clicked button
+            if (element) {
+                element.classList.add('active');
+            }
+        }
+
+        function showPipelineDashboard() {
+            document.getElementById('pipelineDashboardModal').classList.add('active');
+        }
+
+        function closePipelineDashboard() {
+            document.getElementById('pipelineDashboardModal').classList.remove('active');
+        }
+
+        function showNewPipelineModal() {
+            document.getElementById('newPipelineModal').classList.add('active');
+            currentStep = 1;
+            updatePipelineSteps();
+        }
+
+        function closeNewPipelineModal() {
+            document.getElementById('newPipelineModal').classList.remove('active');
+        }
+
+        function showAddLLMModal() {
+            document.getElementById('addLLMModal').classList.add('active');
+        }
+
+        function closeAddLLMModal() {
+            document.getElementById('addLLMModal').classList.remove('active');
+        }
+
+        function showAddUserModal() {
+            document.getElementById('addUserModal').classList.add('active');
+        }
+
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').classList.remove('active');
+        }
+
+        function saveLLM() {
+            alert('LLM Configuration Saved Successfully!');
+            closeAddLLMModal();
+        }
+
+        function saveUser() {
+            alert('New Admin Created Successfully!');
+            closeAddUserModal();
+        }
+
+        function nextPipelineStep() {
+            if (currentStep < 5) {
+                currentStep++;
+                updatePipelineSteps();
+            }
+        }
+
+        function prevPipelineStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updatePipelineSteps();
+            }
+        }
+
+        function updatePipelineSteps() {
+            // Hide all step contents
+            for (let i = 1; i <= 5; i++) {
+                const stepContent = document.getElementById('step' + i);
+                if (stepContent) {
+                    stepContent.style.display = 'none';
+                }
+            }
+            
+            // Show current step content
+            const currentStepContent = document.getElementById('step' + currentStep);
+            if (currentStepContent) {
+                currentStepContent.style.display = 'block';
+            }
+            
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                } else if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                }
+            });
+        }
+
+        function startPipeline() {
+            alert('Pipeline Started Successfully! Redirecting to Pipeline Dashboard...');
+            closeNewPipelineModal();
+            showPipelineDashboard();
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
